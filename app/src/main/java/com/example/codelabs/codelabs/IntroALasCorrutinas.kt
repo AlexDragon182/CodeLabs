@@ -8,7 +8,7 @@ object IntroALasCorrutinas {
         val time = measureTimeMillis { // for measurint the time of code in milis
             runBlocking {//for allowing the corroutines
                 println("Weather forecast")
-                launch { // para ejecucion de manera asincrona
+                launch { // para ejecucion de manera asincrona al mismo tiempo
                     printForecast()
                 }
                 launch { // se reduce el tiempo
@@ -43,11 +43,7 @@ object IntroALasCorrutinas {
             println("${forecast.await()} ${temperature.await()}") // await es para esperar ese mismo resultado
             println("Have a good day!")
         }
-    }
-
-
-
-    suspend fun getForecast(): String {
+    }suspend fun getForecast(): String {
         delay(1000)
         return "Sunny"
     }
